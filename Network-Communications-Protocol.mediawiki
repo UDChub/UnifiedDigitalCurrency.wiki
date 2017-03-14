@@ -1,0 +1,1350 @@
+
+
+== Management ==
+
+=== Keep alive ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_KEEP_ALIVE || 00 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0000)
+|}
+
+=== Error ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_ERROR || 00 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0001)
+|}
+
+=== Exit ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_EXIT || 00 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0002)
+|}
+
+== Registration ==
+
+=== Peer registration ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_REGISTRATION_ENTITY || 01 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0100)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || challenge || string || Registration challenge given by the [[WorldBank]]
+|}
+|-
+| 8 || self_id || string || ID of the peer requesting the registration
+|-
+| 1 || key_length || uint8_t || Length of the public key
+|-
+| ? || public_key || char[] || Public key
+|}
+
+Replies: ''[[#Registration success|NETWORK_REGISTRATION_SUCCESS]]'' | ''[[#Registration failure|NETWORK_REGISTRATION_FAILURE]]''
+
+=== Registration success ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_REGISTRATION_SUCCESS || 01 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0101)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 8 || peer_id || string || ID of the peer requesting the registration
+|- 
+| ? || public_key || char[] || Public key submitted by said peer
+|}
+|}
+
+
+=== Registration failure ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_REGISTRATION_FAILURE || 01 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0102)
+|}
+
+== Identification ==
+
+=== Managing Entity identification ===
+
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_IDENTIFICATION_ENTITY || 02 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0201)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 8 || peer_id || string || ID of the peer receiving the identification request 
+|- 
+| 10 || timestamp || string || --
+|}
+|-
+| 8 || self_id || string || ID of the Managing Entity requesting identification
+|-
+| 10 || timestamp || string || A Unix timestamp of when this message was created, in seconds.
+|}
+
+Replies: ''[[#Identification success|NETWORK_IDENTIFICATION_SUCCESS]]'' | ''[[#Identification failure|NETWORK_IDENTIFICATION_FAILURE]]''
+
+=== Validating Node identification ===
+
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_IDENTIFICATION_NODE || 02 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0202)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 8 || peer_id || string || ID of the peer receiving the identification request 
+|- 
+| 10 || timestamp || string || --
+|}
+|-
+| 8 || self_id || string || ID of the Validating Node requesting identification
+|-
+| 10 || timestamp || string || A Unix timestamp of when this message was created, in seconds.
+|}
+
+Replies: ''[[#Identification success|NETWORK_IDENTIFICATION_SUCCESS]]'' | ''[[#Identification failure|NETWORK_IDENTIFICATION_FAILURE]]''
+
+=== Identification success ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_IDENTIFICATION_SUCCESS || 02 03
+|}
+
+Message:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0203)
+|}
+
+=== Identification failure ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_IDENTIFICATION_FAILURE || 02 04
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0204)
+|}
+
+
+== Accounts ==
+
+=== Request Public Key ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_GET_PUBLIC_KEY || 03 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0300)
+|-
+| 2 || total_length || uint16_t || Total payload length (10)
+|-
+| 10 || account || char[] || Related account
+|}
+
+Replies: ''[[#Public Key found|NETWORK_PUBLIC_KEY]]'' | ''[[#Public Key not found|NETWORK_KEY_NOT_FOUND]]''
+
+=== Public Key found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_PUBLIC_KEY || 03 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0301)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 10 || account || string || --
+|- 
+| ? || public_key || char[] || --
+|}
+|-
+| 10 || account || string || Related account
+|-
+| 1 || key_length || uint8_t || Length of the public key
+|-
+| ? || public_key || char[] || Corresponding public key
+|}
+
+=== Public Key not found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_KEY_NOT_FOUND || 03 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0x0302)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 10 || account || string || --
+|}
+|-
+| 10 || account || string || Requested account
+|}
+
+== Transactions ==
+
+=== Sign transaction ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_SIGN || A0 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA000)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the partial transaction in JSON format
+|-
+| ? || json || JSON object || Partial transaction in JSON format, regrouping the core transaction data and the Outbound information. Example of a partial transaction for the Basic type:
+ {
+   "type": "00",
+   "timestamp": 1483228800000000000,
+   "sender": "UDC0000000",
+   "receiver": "XYZ9876543",
+   "amount": 1000,
+   "sig": "TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdCwgc2VkIGRvIGVpdXNtb...",
+   "ob": {
+     "account": "UDC0000001",
+     "fee": 0,
+     "sig": "TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQsIGNvbnNlY3RldHVyIGFkaXBpc2NpbmcgZWxpdCwgc2VkIGRvIGVpdXNtb...",
+   }
+ }
+|}
+
+Replies: ''[[#Transaction signed|NETWORK_SIGNED]]''
+
+=== Transaction signed ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_SIGNED || A0 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA001)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 19 || timestamp|| string || --
+|- 
+| 40 || hash || string || --
+|}
+|-
+| 19 || timestamp || string || The Unix timestamp of the transaction, in nanoseconds.
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the transaction
+|}
+
+=== Unsynchronized ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_UNSYNCHRONIZED || A0 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA002)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 8 || self_id|| string || ID of the unsynchronized Validating Node
+|}
+|}
+
+=== New transaction ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_SIGNED || A1 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA100)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|- 
+| ? || json || JSON object || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the transaction
+|-
+| 2 || json_length || uint16_t || Length of the transaction in JSON format
+|-
+| ? || json || JSON object || Transaction in JSON format
+|}
+
+Replies: ''[[#Transaction accepted|NETWORK_TRANSACTION_ACCEPTED]]'' | ''[[#Transaction rejected|NETWORK_TRANSACTION_REJECTED]]''
+
+=== Transaction accepted ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_TRANSACTION_ACCEPTED || A1 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA101)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the submitted transaction
+|}
+
+=== Transaction rejected ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_TRANSACTION_REJECTED || A1 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA102)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the submitted transaction
+|-
+| 4 || error_code || string || Error code stating the reason for the rejection. Supported ''[[#Error codes|error codes for transactions]]''.
+|}
+
+=== Broadcast transaction ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_BROADCAST_TRANSACTION || A1 03
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA103)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the transaction in JSON format
+|-
+| ? || json || JSON object || Transaction in JSON format
+|}
+
+=== Broadcast confirmation ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_BROADCAST_CONFIRMATION || A1 04
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA104)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the confirmed transaction
+|}
+
+=== Request transaction ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_GET_TRANSACTION|| A1 05
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA105)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the requested transaction
+|}
+
+Replies: ''[[#Transaction found|NETWORK_TRANSACTION]]''
+
+=== Transaction found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_TRANSACTION || A1 06
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA106)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the transaction in JSON format
+|-
+| ? || json || JSON object || Requested transaction in JSON format
+|}
+
+=== Error codes ===
+
+{| class="wikitable" 
+! Error !! Value !! Description
+|-
+|ERROR_TRANSACTION_INVALID || 1000 || The transaction has an incorrect format
+|-
+|ERROR_TRANSACTION_DUPLICATE || 1001 || The same transaction has already been registered or submitted for verification
+|-
+|ERROR_TRANSACTION_REJECTED || 1002 || The transaction has already been invalidated before
+|-
+|ERROR_UNSUPPORTED_TYPE || 1003 || Invalid transaction type or unsupported by the node
+|-
+|ERROR_UNSUPPORTED_EVENT || 1004 || Invalid transaction event or incorrect type
+|-
+|ERROR_UNSUPPORTED_SERVICE || 1005 || Invalid DAS or DAO ID or unsupported by the node
+|-
+|ERROR_HASH || 1006 || Incorrect or inexistent transaction hash
+|-
+|ERROR_TIMESTAMP || 2000 || Incorrect or expired transaction timestamp
+|-
+|ERROR_AMOUNT_SENT || 2001 || Not an integer or exceeded maximum amount allowed
+|-
+|ERROR_FEE_OUTBOUND || 2002 || Not an integer or exceeded amount being sent
+|-
+|ERROR_FEE_INBOUND || 2003 || Not an integer or exceeded outbound amount
+|-
+|ERROR_INSUFICIENT_FUNDS || 2004 || Account does not have enough funds available
+|-
+|ERROR_ACCOUNT || 3000 || Generic invalid account error
+|-
+|ERROR_ACCOUNT_SENDER || 3001 || Invalid account number of sender
+|-
+|ERROR_ACCOUNT_RECEIVER || 3002 || Invalid account number of receiver
+|-
+|ERROR_ACCOUNT_OUTBOUND || 3003 || Invalid outbound account number
+|-
+|ERROR_ACCOUNT_INBOUND || 3004 || Invalid inbound account number
+|-
+|ERROR_SLOT || 3004 || Invalid account Slot
+|-
+|ERROR_SIGNATURE || 4000 || Generic invalid signature error
+|-
+|ERROR_SIGNATURE_SENDER || 4001 || Invalid sender signature
+|-
+|ERROR_SIGNATURE_OUTBOUND || 4002 || Invalid outbound signature
+|-
+|ERROR_SIGNATURE_INBOUND || 4003 || Invalid inbound signature
+|-
+|ERROR_CONTENT || 9000 || General content error not covered by any other code
+|}
+
+== Ledgers ==
+
+=== Ledger consensus ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_LEDGER_CONSENSUS|| A2 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA200)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The proposed RIPEMD-160 hash for the latest closed Ledger
+|}
+
+=== Request Ledger ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_GET_LEDGER|| A2 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA201)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the requested Ledger
+|}
+
+Replies: ''[[#Ledger found|NETWORK_LEDGER]]'' | ''[[#Ledger not found|NETWORK_LEDGER_NOT_FOUND]]''
+
+=== Ledger found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_LEDGER || A2 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA202)
+|-
+| 4 || total_length || uint32_t || Total payload length. Extended field size to uint32_t instead of uint16_t to support large Ledgers
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || hash || JSON object || RIPEMD-160 hash of the Ledger file (not to be confused with the Ledger hash).
+|}
+|-
+| 4 || json_length || uint32_t || Length of the Ledger in JSON format. Extended field size to uint32_t instead of uint16_t to support large Ledgers.
+|-
+| ? || json || JSON object || Requested Ledger in JSON format
+|}
+
+=== Ledger not found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_LEDGER_NOT_FOUND || A2 03
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA203)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The corresponding hash
+|}
+
+== Network Management Entries ==
+
+=== New entry ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_NEW_ENTRY || A3 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA300)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the entry in JSON format
+|-
+| ? || json || JSON object || Network Management Entry in JSON format
+|}
+
+Replies: ''[[#Entry accepted|NETWORK_ENTRY_ACCEPTED]]'' | ''[[#Entry rejected|NETWORK_ENTRY_REJECTED]]''
+
+=== Entry accepted ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_ENTRY_ACCEPTED || A3 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA301)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the submitted Network Management Entry
+|}
+
+=== Entry rejected ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_ENTRY_REJECTED || A3 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA102)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the submitted Network Management Entry
+|-
+| 4 || error_code || string || Error code stating the reason for the rejection. Supported ''[[#Error codes 2|error codes for Network Management Entries]]''.
+|}
+
+=== Request entry ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_GET_ENTRY || A3 03
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA303)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the requested Network Management Entry
+|}
+
+Replies: ''[[#Entry found|NETWORK_ENTRY]]''
+
+=== Entry found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_ENTRY || A3 04
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA304)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the entry in JSON format
+|-
+| ? || json || JSON object || Requested Network Management Entry in JSON format
+|}
+
+=== Error codes ===
+
+{| class="wikitable" 
+! Error !! Value !! Description
+|-
+| ERROR_ENTRY_INVALID || 1000 || The Entry has an invalid structure.
+|-
+| ERROR_ENTRY_DUPLICATE || 1001 || The same Entry has already been registered or submitted for verification.
+|-
+| ERROR_ENTRY_REJECTED || 1002 || The Entry has already been rejected.
+|-
+| ERROR_UNAUTHORIZED || 1003 || The signer is not authorized to submit that Entry.
+|-
+| ERROR_UNSUPPORTED || 1004 || Entry type is not supported in the described context.
+|-
+| ERROR_RESOURCE || 2000 || Invalid resource type.
+|-
+| ERROR_DATA_STRUCTURE || 2001 || Invalid data object format.
+|-
+| ERROR_DATA_CONTENT || 2002 || Bad content format or invalid values.
+|-
+| ERROR_TYPE || 2003 || Invalid Entry type.
+|-
+| ERROR_DATE || 2004 || Bad format or invalid date.
+|-
+| ERROR_SIGNER || 2005 || Invalid signer ID.
+|-
+| ERROR_SIGNATURE || 2006 || Bad format or invalid signature.
+|}
+
+== Network Management Blocks ==
+
+=== Block consensus ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_BLOCK_CONSENSUS|| A4 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA400)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The proposed RIPEMD-160 hash for the latest closed Network Management Block
+|}
+
+=== Request Block ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_GET_BLOCK || A4 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA401)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The RIPEMD-160 hash of the requested Network Management Block
+|}
+
+Replies: ''[[#Block found|NETWORK_BLOCK]]'' | ''[[#Block not found|NETWORK_BLOCK_NOT_FOUND]]''
+
+=== Block found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_BLOCK || A4 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA402)
+|-
+| 4 || total_length || uint32_t || Total payload length. Extended field size to uint32_t instead of uint16_t to support large Network Management Blocks
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || hash || JSON object || RIPEMD-160 hash of the Network Management Block file (not to be confused with the Network Management Block hash).
+|}
+|-
+| 4 || json_length || uint32_t || Length of the Block in JSON format. Extended field size to uint32_t instead of uint16_t to support large Network Management Blocks.
+|-
+| ? || json || JSON object || Requested Network Management Block in JSON format
+|}
+
+=== Block not found ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_BLOCK_NOT_FOUND || A4 03
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xA403)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| 40 || hash || string || --
+|}
+|- 
+| 40 || hash || string || The corresponding hash
+|}
+
+== Subscriptions ==
+
+=== Publish transaction ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_PUBLISH_TRANSACTION || B0 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB000)
+|-
+| 2 || total_length || uint16_t || Total payload length
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || json || JSON object || --
+|}
+|-
+| 2 || json_length || uint16_t || Length of the transaction in JSON format
+|-
+| ? || json || JSON object || Newly confirmed transaction in JSON format
+|}
+
+=== Publish Ledger ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_PUBLISH _LEDGER || B0 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB001)
+|-
+| 4 || total_length || uint32_t || Total payload length. Extended field size to uint32_t instead of uint16_t to support large Ledgers
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || hash || JSON object || RIPEMD-160 hash of the Ledger file (not to be confused with the Ledger hash).
+|}
+|-
+| 4 || json_length || uint32_t || Length of the Ledger in JSON format. Extended field size to uint32_t instead of uint16_t to support large Ledgers.
+|-
+| ? || json || JSON object || Newly confirmed Ledger in JSON format
+|}
+
+=== Publish Block ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_PUBLISH_BLOCK || B0 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB002)
+|-
+| 4 || total_length || uint32_t || Total payload length. Extended field size to uint32_t instead of uint16_t to support large Network Management Blocks
+|-
+| 1 || signature_length || uint8_t || Length of the signature
+|-
+| ? || signature || string || Base64 encoding of the ECDSA signature. Signed contents:
+{| class="wikitable" 
+! Field Size !! Description !! Data Type !! Comments
+|- 
+| ? || hash || JSON object || RIPEMD-160 hash of the Network Management Block file (not to be confused with the Network Management Block hash).
+|}
+|-
+| 4 || json_length || uint32_t || Length of the Block in JSON format. Extended field size to uint32_t instead of uint16_t to support large Network Management Blocks.
+|-
+| ? || json || JSON object || Newly confirmed Network Management Block in JSON format
+|}
+
+=== Subscribe ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_SUBSCRIBE || B1 00
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB100)
+|-
+| 1 || json_length || uint8_t || Length of the subscription data
+|-
+| ? || json || JSON object || Subscription data in JSON format. This data, presented below, consists of an identifier and multiple options stating what the subscriber wants to receive.
+ {
+   "name": String,
+   "transaction": Boolean,
+   "ledger": Boolean,
+   "block": Boolean
+ }
+|}
+
+=== Manage subscriptions ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_SUBSCRIPTIONS || B1 01
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB101)
+|-
+| 1 || json_length || uint8_t || Length of the subscription data
+|-
+| ? || json || JSON object || Subscription data in JSON format. This data, presented below, consists of an identifier and multiple options stating what the subscriber wants to receive.
+ {
+   "name": String,
+   "transaction": Boolean,
+   "ledger": Boolean,
+   "block": Boolean
+ }
+|}
+
+=== Unsubscribe ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_UNSUBSCRIBE || B1 02
+|}
+
+Content:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB102)
+|-
+| 1 || json_length || uint8_t || Length of the subscription data
+|-
+| ? || json || JSON object || Subscriber identifier in JSON format.
+ {
+   "name": String
+ }
+|}
+
+== Trackers ==
+
+=== Latest ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_TRACKER_LATEST || B2 00
+|}
+
+Request:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB200)
+|-
+| 4 || choice_code || string || Choice code indicating the type of data requested. Supported ''[[#Choice codes|choice codes]]''
+|}
+
+Reply:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 40 || hash || string || RIPEMD-160 hash of the latest object available for the selected type.
+|}
+
+=== Get latest ===
+
+{| class="wikitable"
+! Code !! Value
+|-
+| NETWORK_TRACKER_GET || B2 01
+|}
+
+Request by hash:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB201)
+|-
+| 4 || choice_code || string || Choice code indicating the type of data requested. Supported ''[[#Choice codes|choice codes]]''
+|-
+| 1 || toggle || string || Toggles request by hash (value: "0")
+|-
+| 40 || hash || string || RIPEMD-160 hash of the request object
+|}
+
+Request by ID:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 2 || code || uint16_t || Message code (0xB201)
+|-
+| 4 || choice_code || string || Choice code indicating the type of data requested. Supported ''[[#Choice codes|choice codes]]''
+|-
+| 1 || toggle || string || Toggles request by id (value: "1")
+|-
+| 4 || id || uint32_t|| ID of the request object
+|}
+
+Reply:
+{| class="wikitable"
+! Field Size !! Description !! Data Type !! Comments
+|-
+| 4 || length || uint32_t || Length of the requested object
+|-
+| 40 || data || JSON object || Data of the request object in JSON format
+|}
+
+=== Choice codes ===
+
+{| class="wikitable" 
+! Error !! Value !! Description
+|-
+| TRACKER_CODE_TRANSACTION || 1000 || Requests a transaction
+|-
+| TRACKER_CODE_LEDGER || 1001 || Requests a Ledger
+|-
+| TRACKER_CODE_NME || 1002 || Requests a Network Management Entry
+|-
+| TRACKER_CODE_NMB || 1003 || Requests a Network Management Block
+|}
